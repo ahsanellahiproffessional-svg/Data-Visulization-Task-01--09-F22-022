@@ -26,6 +26,15 @@ This repository contains my data visualization coursework and practice work for 
 3. Open the README inside the unzipped folder first — it explains that week's contents and how to run or view the work.
 4. Run the notebooks or scripts from within that folder, following the instructions in its README.
 
+## Human-reader experiments
+
+Weeks 2–5 include experiments that needed real people. These were run with real participants on 31 December 2026, and the recorded answers and timings are inside each week's ZIP:
+
+- **Week 2:** visual-search timing, Gestalt grouping, channel estimation and chart-reading tasks (one participant).
+- **Week 3 (bonus):** pop-out counting experiment with five participants.
+- **Week 4:** pie-versus-bars ranking task with one reader.
+- **Week 5:** two-map police-allocation activity with five readers.
+
 ## Rules followed
 
 - Work is based on the data provided for each week's tasks.
