@@ -1,0 +1,36 @@
+Week 5 Part B - five decisions, computed (synthetic CDB601220 data, seed 42)
+
+Q1 SIZE RANGE
+  pop_m range 0.6-353.4M, ratio 589. Strictly proportional area with a 900 pt² maximum would give the smallest country 1.53 pt² (invisible).
+  Chosen sizes=(30, 900) pt², area mapped affinely in pop_m: lo=30 pt² is a 6.2 pt diameter, still readable and label-able; hi=900 pt² is a 33.9 pt diameter, large enough to rank first without swallowing neighbours at 300 dpi.
+  Implied area ratio 30:1; diameter ratio sqrt(900/30) = 5.48:1. The square root is the proof area (not radius) carries the value; the 589:1 population ratio is deliberately compressed and the size legend shows real values (1, 100, 353.4M) so the reader can convert area back to people.
+
+Q2 OVERPLOTTING (9,000 points; alpha=0.08, gridsize=35 declared)
+  Points within radius 0.5 of (3.1, 3.0): 709 (the planted 800-point cluster plus background). KDE peak at (-0.01, 0.03).
+  Opaque: cluster LOCATION visible as a saturated blob, but its internal density and count are not - 800 points and 80 would look the same.
+  Transparent alpha=0.08: cluster VISIBLE as a darker knot at (3.1, 3.0), but darkness is not a calibrated count.
+  Hexbin gridsize=35: cluster VISIBLE and quantified - the darkest cells sit at (3.1, 3.0) with a points-per-cell colour bar.
+  2-D KDE (Scott): cluster VISIBLE as a secondary density peak (global peak is the main cloud at the origin), but the surface is a smoothed model whose shape depends on bandwidth and extends beyond the data.
+  Publish: the hexbin. It aggregates honestly, every cell is a real count a reader can recover from the colour bar, and it invents no density between points.
+
+Q3 SCALING AND PCA (gdp_pc axis under three scalings)
+  minmax  min=0.000 q1=0.010 median=0.017 q3=0.038 max=1.000
+  zscore  min=-0.362 q1=-0.281 median=-0.225 q3=-0.061 max=7.501
+  rank    min=0.017 q1=0.263 median=0.508 q3=0.754 max=1.000
+  Min-max: 58/60 below 0.10, median 0.017 - Aldonia ($120,219) owns the axis. Z-score: median -0.225, Aldonia at +7.50 sd, IQR only 0.22 sd wide - still outlier-dominated. Rank: uniform 0.017-1.000 by construction, median 0.508 - order kept, gap size discarded.
+  PCA (SVD of standardised matrix (scikit-learn not installed; identical ratios)) on standardised columns: PC1=67.5%, PC2=16.2%, cumulative=83.7%.
+  PC1 loadings: gdp_pc=-0.32, healthcare_access=-0.51, urban_pct=-0.46, median_age=-0.45, cases_per_100k=+0.47
+  PC2 loadings: gdp_pc=-0.87, healthcare_access=+0.25, urban_pct=+0.07, median_age=+0.40, cases_per_100k=+0.13
+  A two-axis picture therefore misses 16.3% of the standardised variance - and PC2 is largely the GDP outlier axis, so even the retained plane must be read with Aldonia in mind.
+
+Q4 PROJECT BEFORE YOU MEASURE
+  Four northernmost districts (by representative-point latitude): ['D21', 'D22', 'D19', 'D24']. Share of total area: spherical 10.51% vs degree-shoelace 11.08% (+0.57 percentage points).
+  Most distorted share in percentage points: D04 (9.32% true vs 8.98% in degrees, -0.35 pp). Largest relative distortion: D21 (+5.6%). Degree arithmetic over-weights the north and under-weights the south, systematically, by latitude.
+  Mercator area inflation sec(latitude): 1.095x at 24N to 1.236x at 36N, so northern districts gain 1.129x more ink than southern ones for the same land. That is why a choropleth - whose encoding channel is coloured area - needs an equal-area projection: otherwise the projection, not the data, decides how much of the page each district owns.
+
+Q5 SMALL-AREA STABILITY
+  Pooled rate 8.72 per 100,000. Units outside the 95% Poisson funnel: 1 of 40 (U32). About 2 false alarms are expected at 95% even when every unit shares one true rate, as here.
+  So the case-6 map's 'hotspot' is exactly what Poisson noise on a 22,000-person denominator looks like; ranking or colouring raw small-area rates manufactures hotspots from the smallest denominators.
+  Minimum population to distinguish 9 from 18 per 100,000 (95% upper limit around 9 below 18): 42,685 people (expected 3.8 cases). Under the stricter rule that the two 95% funnels do not overlap at all: 85,369 people.
+
+Wrote partB_overplotting.png and partB_funnel.png

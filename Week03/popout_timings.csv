@@ -1,0 +1,21 @@
+participant,panel,seconds,correct_count,presentation_order
+P1,3. Size only,12.4,9,1
+P1,2. Colour,9.7,9,2
+P1,1. No channel,35.4,9,3
+P1,4. Colour + shape,10.7,9,4
+P2,4. Colour + shape,7.5,9,1
+P2,1. No channel,3.7,9,2
+P2,3. Size only,3.2,9,3
+P2,2. Colour,3.4,9,4
+P3,4. Colour + shape,5.5,9,1
+P3,2. Colour,8.7,9,2
+P3,1. No channel,3.4,9,3
+P3,3. Size only,3.3,9,4
+P4,4. Colour + shape,3.2,9,1
+P4,3. Size only,3.9,9,2
+P4,1. No channel,4.3,7,3
+P4,2. Colour,5.8,9,4
+P5,1. No channel,4.2,9,1
+P5,4. Colour + shape,3.0,9,2
+P5,2. Colour,3.3,9,3
+P5,3. Size only,2.8,9,4

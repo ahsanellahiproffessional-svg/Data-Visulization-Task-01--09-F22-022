@@ -1,0 +1,210 @@
+WEEK 8 PART A AUDIT (raw files as filed, before any fix)
+seed=42; data folder resolved relatively (no absolute paths in code)
+
+== screening_panel.csv ==
+shape: 9300 rows x 48 columns
+columns read as text (14): ['patient_id', 'district_code', 'district_name', 'visit_date', 'sex', 'age_band', 'urban_rural', 'batch_id', 'smoking', 'diet_quality', 'insurance', 'assay_counts_raw', 'panel_version', 'cohort']
+columns read as numeric: 34
+dtypes:
+patient_id               object
+district_code            object
+district_name            object
+visit_date               object
+sex                      object
+age_years                 int64
+age_band                 object
+urban_rural              object
+batch_id                 object
+smoking                  object
+diet_quality             object
+insurance                object
+activity_score          float64
+bmi                     float64
+sbp_mmhg                  int64
+dbp_mmhg                  int64
+pulse_bpm                 int64
+glucose_mgdl            float64
+glucose_mmol            float64
+hba1c_pct               float64
+chol_total_mgdl         float64
+hdl_mgdl                float64
+trig_mgdl               float64
+ldl_calc_mgdl           float64
+creatinine_mgdl         float64
+egfr                    float64
+hb_gdl                  float64
+wbc_k                   float64
+platelets_k               int64
+alt_u                   float64
+ast_u                   float64
+tsh_miu                 float64
+crp_mgl                 float64
+vitd_ngml               float64
+ferritin_ngml           float64
+albumin_gdl             float64
+sodium_mmol             float64
+potassium_mmol          float64
+plate_well_noise        float64
+machine_drift_units     float64
+assay_counts_raw         object
+income_household_pkr      int64
+panel_version            object
+consent_flag              int64
+cohort                   object
+questionnaire_arm         int64
+meds_dispensed            int64
+diagnosis                 int64
+
+audit_frame (dtype, blanks, distinct, range, flags):
+                        dtype     n  missing  missing_pct  distinct      min      max  constant  text_but_numeric  has_negative
+column                                                                                                                         
+patient_id             object  9300        0         0.00      9000                       False             False         False
+district_code          object  9300        0         0.00        26                       False             False         False
+district_name          object  9300        0         0.00        62                       False             False         False
+visit_date             object  9300        0         0.00       469                       False             False         False
+sex                    object  9300        0         0.00         8                       False             False         False
+age_years               int64  9300        0         0.00        73        0      999     False             False         False
+age_band               object  9300        0         0.00         4                       False             False         False
+urban_rural            object  9300        0         0.00         3                       False             False         False
+batch_id               object  9300        0         0.00        45                       False             False         False
+smoking                object  9300        0         0.00        12                       False             False         False
+diet_quality           object  9300        0         0.00         6                       False             False         False
+insurance              object  8962      338         3.63         3                       False             False         False
+activity_score        float64  8856      444         4.77       925      0.0    100.0     False             False         False
+bmi                   float64  9082      218         2.34       328      3.2    118.5     False             False         False
+sbp_mmhg                int64  9300        0         0.00       135        0      214     False             False         False
+dbp_mmhg                int64  9300        0         0.00       124        8      170     False             False         False
+pulse_bpm               int64  9300        0         0.00        81       37      131     False             False         False
+glucose_mgdl          float64  9300        0         0.00      1123     53.4    193.2     False             False         False
+glucose_mmol          float64  9300        0         0.00      4260    2.964   10.721     False             False         False
+hba1c_pct             float64  6919     2381        25.60       444     -1.0     9.36     False             False          True
+chol_total_mgdl       float64  9300        0         0.00      1807     42.1    317.4     False             False         False
+hdl_mgdl              float64  9300        0         0.00       669     -2.3     92.9     False             False          True
+trig_mgdl             float64  9300        0         0.00      2336     26.0    744.7     False             False         False
+ldl_calc_mgdl         float64  9300        0         0.00      1871    -36.3    266.4     False             False          True
+creatinine_mgdl       float64  9300        0         0.00       145     0.45     2.32     False             False         False
+egfr                  float64  9300        0         0.00       962     26.1    146.2     False             False         False
+hb_gdl                float64  9300        0         0.00       107      8.4     21.2     False             False         False
+wbc_k                 float64  9300        0         0.00       967     2.78     17.7     False             False         False
+platelets_k             int64  9300        0         0.00       375       26      488     False             False         False
+alt_u                 float64  9300        0         0.00       718      4.8    199.5     False             False         False
+ast_u                 float64  9300        0         0.00       573      5.9     97.9     False             False         False
+tsh_miu               float64  9300        0         0.00       598     0.33    11.95     False             False         False
+crp_mgl               float64  9300        0         0.00      1122     0.05    43.18     False             False         False
+vitd_ngml             float64  9300        0         0.00       439    -12.2   9999.0     False             False          True
+ferritin_ngml         float64  9300        0         0.00      2172     -9.0    696.3     False             False          True
+albumin_gdl           float64  9146      154         1.66       229     2.89     5.54     False             False         False
+sodium_mmol           float64  9300        0         0.00       176    130.3    149.5     False             False         False
+potassium_mmol        float64  9300        0         0.00       238     2.75     5.54     False             False         False
+plate_well_noise      float64  9300        0         0.00      8700 -144.885  149.133     False             False          True
+machine_drift_units   float64  9300        0         0.00      7426    269.4   732.88     False             False         False
+assay_counts_raw       object  9300        0         0.00      6833                       False             False         False
+income_household_pkr    int64  9300        0         0.00      6814    33500  8509800     False             False         False
+panel_version          object  9300        0         0.00         1                        True             False         False
+consent_flag            int64  9300        0         0.00         2        0        1     False             False         False
+cohort                 object  9300        0         0.00         2                       False             False         False
+questionnaire_arm       int64  9300        0         0.00         2        0        1     False             False         False
+meds_dispensed          int64  9300        0         0.00         2        0        1     False             False         False
+diagnosis               int64  9300        0         0.00         2        0        1     False             False         False
+
+duplicate_report: {'rows': 9300, 'exact_duplicate_rows': 240, 'distinct_keys': 9000, 'rows_with_repeated_key': 600, 'surplus_rows': 300, 'keys_whose_rows_conflict': 60, 'conflict_columns': {'visit_date': 60, 'glucose_mgdl': 60, 'glucose_mmol': 60, 'sbp_mmhg': 58}}
+distinct patient_id: 9000
+
+operator codes (code_scan; never averaged):
+       column  code  rows   pct  share_of_column
+    age_years   999    42 0.452             0.45
+    hba1c_pct    -1   265 2.849             3.83
+    vitd_ngml  9999   100 1.075             1.08
+ferritin_ngml    -9    74 0.796             0.80
+age_years == 0: 15; sbp_mmhg == 0: 12
+insurance cells read as NaN: 338, of which the file literally writes 'N/A' in 338 and leaves 0 empty
+hba1c_pct blank 2381 + coded -1 265 = unusable 2646 (28.5% of rows)
+
+category spellings as filed:
+  sex: 8 distinct spellings
+  smoking: 12 distinct spellings
+  diet_quality: 6 distinct spellings
+  district_code: 26 distinct spellings
+  district_name: 62 distinct spellings
+  assay_counts_raw is text because of thousands commas, e.g. '25,817' (the one text column that should be numeric)
+
+visit_date formats: yyyy-mm-dd 8767, dd/mm/yyyy 533; a month-first parse would fail on 339 of the slash dates and silently misread 179 as a different day
+
+impossible / inconsistent values as filed:
+  dbp_mmhg >= sbp_mmhg: 62 rows (including 12 with sbp_mmhg == 0)
+  bmi outside 12-70: 44 rows
+  age_band disagrees with age_years: 159 of 9243 rows with a usable age
+  small below-zero assay readings that are not sentinel codes: vitd_ngml 16 rows, hdl_mgdl 1 row (retained, flagged; see decisions table)
+  panel_version distinct values: 1 (v3.2); consent_flag == 0: 6 rows
+
+blanks with their mechanism (missingness_report, as filed):
+        column  missing  missing_pct      depends_most_on      d            mechanism
+     hba1c_pct     2381        25.60         glucose_mmol -0.970             not MCAR
+activity_score      444         4.77              crp_mgl  0.121 consistent with MCAR
+     insurance      338         3.63          platelets_k  0.139 consistent with MCAR
+           bmi      218         2.34 income_household_pkr -0.176 consistent with MCAR
+   albumin_gdl      154         1.66      creatinine_mgdl -0.208             not MCAR
+
+near-constant columns (constant_columns, scale-free):
+      column  distinct      cv  top_value_share  near_constant
+consent_flag         2 0.02541           0.9994           True
+
+derived/twin columns among the 31 numeric panel columns: pairs |r| > 0.95: [('glucose_mgdl', 'glucose_mmol', 0.999999), ('chol_total_mgdl', 'ldl_calc_mgdl', 0.965493)]
+  exactly dependent columns (6): ['glucose_mgdl', 'glucose_mmol', 'chol_total_mgdl', 'hdl_mgdl', 'trig_mgdl', 'ldl_calc_mgdl']
+  r(glucose_mgdl, glucose_mmol) = 0.999999; max |ldl_calc - (chol - hdl - trig/5)| = 0.14
+  data dictionary kinds: glucose_mmol, ldl_calc_mgdl, egfr and age_band are derived; meds_dispensed is recorded after diagnosis; questionnaire_arm is randomised admin.
+
+joins as filed:
+  batch_id not in lab_batches.csv: 135 rows, 7 distinct unknown ids ['B900', 'B901', 'B902', 'B903', 'B904', 'B905', 'B906']
+  district_code matching district_health.csv as filed: 8600 of 9300
+  regions.geojson: 24 features, codes D01..D24
+
+== lab_batches.csv ==
+shape: 39 rows x 7 columns; distinct batch_id 38; exact duplicate rows 1
+machine labels as filed (6): ['Alinity-ci', 'Architect-ci4100', 'COBAS-C501', 'Cobas-c501', 'Cobas-c702', 'cobas c501']
+calibration_date after the last visit (2026-09-23): 1 row(s): ['B005'] ['2027-03-18']
+batch_id             object
+machine              object
+lab_site             object
+calibration_date     object
+offset_units        float64
+technician           object
+plate_rows            int64
+
+== district_health.csv ==
+shape: 25 rows x 12 columns
+codes as filed: ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12', 'd13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D 20', 'D21', 'D22', 'D23', 'D24', 'D00']
+population summed over all rows: 60,747,000; the D00 'Qilabad Capital Territory' row is not one of the 24 GeoJSON districts
+ranges of anything later divided by (24 districts, D00 excluded):
+  population: min 468,000 max 10,966,000 sum 57,857,000
+  screened: min 19,049 max 541,912 sum 2,953,788
+  diagnosed: min 4,633 max 136,257 sum 766,027
+  households: min 76,721 max 1,566,571 sum 8,908,512
+  area_km2: min 16,745.7 max 95,677.6
+  screened/diagnosed are programme totals; the panel is a sample and its district counts must not be compared with these directly.
+
+== after the clean pass ==
+panel: 9000 rows, one per patient (9000 distinct patient_id), 48 columns
+district name/code mismatches after spelling normalisation: 0
+distinct district_code 24, district_name 24; join to repaired register 9000 of 9000; join to GeoJSON codes 9000 of 9000
+sex: {'F': 4604, 'M': 4396}
+smoking: {'never': 5221, 'current': 2062, 'former': 1717}
+diagnosis prevalence: 0.2590 (2331 of 9000); as filed with duplicates 0.2584
+cohort: {'main': 8800, 'pilot': 200}; pilot questionnaire_arm {0: 105, 1: 95}
+batch_id still unknown after repair: 130 rows (retained and flagged, not invented)
+consent_flag == 0 retained and flagged: 6 rows (see decisions table)
+missing values remaining in clean panel:
+age_years           57
+insurance          320
+activity_score     430
+bmi                253
+sbp_mmhg            60
+dbp_mmhg            48
+hba1c_pct         2555
+vitd_ngml           95
+ferritin_ngml       70
+albumin_gdl        150
+lab_batches clean: 38 rows, 4 machine labels, calibration_date blank 1
+district_health clean: 24 rows, population 57,857,000, screened 2,953,788, diagnosed 766,027
+
+wrote clean/screening_panel.csv, clean/lab_batches.csv, clean/district_health.csv

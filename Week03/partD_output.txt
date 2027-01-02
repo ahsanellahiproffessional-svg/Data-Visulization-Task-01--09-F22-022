@@ -1,0 +1,15 @@
+Part D cleaning log (Part E item 3)
+===================================
+- Rows loaded: 10,000 (patient_id unique: True; explicit missing cells: 0 - the missingness is encoded as sentinels, below).
+- Ward: 12 spellings conformed to 4 wards ({'General Medicine': 4018, 'Cardiology': 2682, 'ICU': 1821, 'Day Surgery': 1479}); 0 rows lost.
+- admit_date: three formats parsed explicitly {'%Y-%m-%d': 3382, '%d-%b-%Y': 3365, '%d/%m/%Y': 3253} (day-first for %d/%m/%Y); range 2026-01-01 to 2026-04-30; 0 rows lost.
+- BMI: sentinel values set to missing - 999 x 402, 0 x 84 (total 486 values, rows kept). Mean BMI moves 66.18 -> 27.35 kg/m2; median is barely affected, which is how the sentinels hid.
+- Heart rate: readings above 250 bpm were removed as device faults (n = 29, range 331-415 bpm), plus 8 readings of 0 bpm. Mean heart rate moves 78.83 -> 78.05 bpm. The figure was also produced without this exclusion; it is in the appendix (partD_appendix_no_exclusion.png).
+- map_mmhg excluded from the correlation panel: it is computed as (systolic + 2 x diastolic)/3 (max abs deviation 0.033 mmHg, i.e. rounding), so its correlations are arithmetic, not findings.
+- risk_score is a ratio (events/day) and is never averaged: the naive column mean is 1.12, while the days-weighted rate is approx. 0.65 events/day (numerator reconstructed from the rounded ratio, so approximate). Excluded from the heatmap.
+- Length of stay: 18 stays exceed 30 days (max 274 days, with a gap between 24 and 140 days). Retained - a long stay is not impossible - but flagged for source verification, shown on a log scale and summarised by medians (overall median 1.38 days; mean 2.31, or 1.95 without the 18). Fliers are shown, not hidden with showfliers=False.
+- SpO2 retained as recorded: integer %, median 97%, max 100% (physical ceiling), skew -1.35. No KDE is drawn across the boundary (Part A, case 9).
+- Systolic BP retained: bimodal (modes ~122 and ~162 mmHg; 41.9% at or above 140 mmHg). Panel 1 uses declared 5 mmHg bins so both populations are visible.
+- Checked and retained without change: age (spikes at 18 and 97 suggest floor/top coding), glucose (floor near 5.1 mmol/L), sex, readmitted_30d (binary; not put in a Pearson heatmap). No duplicate patient_id rows.
+
+wrote partD_figure.png and partD_appendix_no_exclusion.png (300 dpi, bbox_inches='tight', saved before any show).

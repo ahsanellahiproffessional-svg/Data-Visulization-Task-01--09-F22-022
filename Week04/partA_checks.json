@@ -1,0 +1,131 @@
+{
+  "case01": {
+    "points": 24,
+    "drops": [
+      -958,
+      -978
+    ],
+    "string_order": [
+      "2024-1",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2024-2",
+      "2024-3",
+      "2024-4",
+      "2024-5",
+      "2024-6",
+      "2024-7",
+      "2024-8",
+      "2024-9",
+      "2025-1",
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2025-2",
+      "2025-3",
+      "2025-4",
+      "2025-5",
+      "2025-6",
+      "2025-7",
+      "2025-8",
+      "2025-9"
+    ],
+    "first": 4200,
+    "last": 6405,
+    "growth_pct": 52.5,
+    "monotonic": true
+  },
+  "case02": {
+    "points": 69,
+    "first": 207,
+    "last": 253,
+    "rise_pct": 22.2,
+    "span_days": 90,
+    "missing_days": 21,
+    "gap": "2025-02-03 to 2025-02-23",
+    "jan_mean": 196.0,
+    "mar_mean": 252.7,
+    "slope_per_row": 1.23,
+    "slope_per_calendar_day": 0.9
+  },
+  "case03": {
+    "june_daily_sum_mean": 8782,
+    "july_daily_sum_mean": 12543,
+    "step_pct": 42.8,
+    "june_mean_users": 535.9,
+    "july_mean_users": 522.6,
+    "june_hours_per_day": 16.43,
+    "july_hours_per_day": 24.0,
+    "bytes_per_hour_change_pct": -2.5
+  },
+  "case04": {
+    "trailing_turn": "2025-09-07",
+    "centred_turn": "2025-08-23",
+    "lag_days": 15,
+    "raw_7d_centred_min": "2025-08-26"
+  },
+  "case05": {
+    "points": 7,
+    "from": 158.8,
+    "to": 92.2,
+    "fall_pct": -41.9,
+    "full_months": 36,
+    "annual_totals": {
+      "2023": 1254.7,
+      "2024": 1361.9,
+      "2025": 1496.3
+    },
+    "may_2023": 131.1,
+    "may_2025": 158.8,
+    "nov_2023": 75.5,
+    "nov_2025": 92.2
+  },
+  "case06": {
+    "bars": 10,
+    "september": 10805,
+    "october": 4041,
+    "oct_days": 11,
+    "oct_per_day": 367.4,
+    "sep_per_day": 360.2,
+    "oct_1_11": 4041,
+    "sep_1_11": 3975
+  },
+  "case07": {
+    "total_min": 548.3,
+    "total_max": 708.7,
+    "cv_pct": {
+      "product_a": 6.5,
+      "product_b": 23.4,
+      "product_c": 5.2,
+      "product_d": 3.5
+    },
+    "d_sd_of_monthly_change": 1.97,
+    "top_edge_sd_of_monthly_change": 47.29,
+    "b_range": [
+      83.9,
+      250.6
+    ]
+  },
+  "case08": {
+    "shares_pct": {
+      "touch_search": 42.6,
+      "touch_social": 32.3,
+      "touch_email": 27.5,
+      "touch_direct": 28.6
+    },
+    "sum_pct": 131.0,
+    "multi_touch_customers": 1105,
+    "multi_touch_pct": 27.6
+  },
+  "case09": {
+    "share_from": 24.0,
+    "share_to": 38.0,
+    "total_from": 1000.0,
+    "total_to": 600.0,
+    "premium_from": 240.0,
+    "premium_to": 228.0,
+    "other_from": 760.0,
+    "other_to": 372.0
+  }
+}

@@ -1,0 +1,50 @@
+wrote partC_palette.png
+
+Worst (closest) pair in each palette, every pair compared,
+perceptual distance dE in OKLab x100. Thresholds: >=15 clear,
+>=8 ok, 6-8 needs a second channel, <6 fails.
+
+My pick: matplotlib tab10, first four  #1F77B4 #FF7F0E #2CA02C #D62728
+  normal  closest pair  S2 #FF7F0E vs S4 #D62728   dE  18.6   clear
+  deutan  closest pair  S3 #2CA02C vs S4 #D62728   dE   4.1   FAILS — same colour
+  protan  closest pair  S2 #FF7F0E vs S3 #2CA02C   dE   0.7   FAILS — same colour
+  tritan  closest pair  S1 #1F77B4 vs S3 #2CA02C   dE   6.7   needs a second channel
+
+Course palette (Okabe-Ito subset + 4th slot)  #0072B2 #D55E00 #009E73 #CC79A7
+  normal  closest pair  S2 #D55E00 vs S4 #CC79A7   dE  16.4   clear
+  deutan  closest pair  S3 #009E73 vs S4 #CC79A7   dE   7.5   needs a second channel
+  protan  closest pair  S1 #0072B2 vs S4 #CC79A7   dE   9.5   ok
+  tritan  closest pair  S1 #0072B2 vs S3 #009E73   dE   8.4   ok
+
+Course palette, 3 slots only (for comparison)  #0072B2 #D55E00 #009E73
+  normal  closest pair  S1 #0072B2 vs S3 #009E73   dE  18.7   clear
+  deutan  closest pair  S2 #D55E00 vs S3 #009E73   dE  11.0   ok
+  protan  closest pair  S2 #D55E00 vs S3 #009E73   dE  13.0   ok
+  tritan  closest pair  S1 #0072B2 vs S3 #009E73   dE   8.4   ok
+
+Q3. Worst pairs.
+    My tab10 pick fails outright: under protanopia S2 #FF7F0E (orange)
+    vs S3 #2CA02C (green) collapse to dE 0.7 - the same colour.
+    Under deuteranopia (the common one) S3 #2CA02C (green) vs S4 #D62728
+    (red) give dE 4.1, also a fail. The red/green pairing is
+    exactly the one ~1 man in 12 cannot read, and the swatches show it.
+    The course palette has a weak pair too: adding the 4th slot
+    #CC79A7 drops the worst deuteranopia pair to S3 #009E73
+    vs S4 #CC79A7 at dE 7.5 - 'needs a second channel', and the pink
+    also falls below 3:1 contrast on white. With three slots only,
+    the worst deuteranopia pair is S2/S3 at dE 11.0 (ok), so the
+    three-slot palette is safe on colour alone and the four-slot
+    version is not: the 4th colour may only be used with direct
+    labels or a table view carrying identity, never colour alone.
+
+Q4. My rule for more than three categories.
+    Do not reach for a bigger palette. First reduce: group small
+    categories into 'Other', or highlight the one series that matters
+    and grey the rest. If every category truly matters, add a channel
+    instead of a colour - direct labels on the marks, different marker
+    shapes or line styles, or small-multiple panels (faceting) so each
+    category gets its own axes and identity is carried by position.
+    The 4th slot (#CC79A7) is the ceiling, and only with direct
+    labels; a fifth hue means the chart type is wrong, not the palette.
+
+wrote partC_partD_deutan_check.png (whole-figure deuteranopia check on partD_figure.png)

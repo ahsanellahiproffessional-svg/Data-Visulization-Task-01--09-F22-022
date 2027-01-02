@@ -1,0 +1,76 @@
+Part B - Lie Factor audit (Tufte: honest = 1.0, accepted 0.95-1.05)
+Lie Factor = effect shown in the graphic / effect in the data,
+where effect = (final - initial) / initial.
+
+Q1. Audit table for graphics A-E (vizlib.lie_factor, with the ink_dimension given in the data):
+
+Chart Subject                          Data effect Graphic effect  Lie Factor  Verdict
+--------------------------------------------------------------------------------------
+A     Corporate tax rate                    +0.067         +5.000       75.00  exaggerates 75.00x
+B     Federal health budget (Rs bn)         +0.500         +1.250        2.50  exaggerates 2.50x
+C     Export earnings ($ bn)                +0.200         +0.200        1.00  honest
+D     Air-pollution index                   +0.500         +0.125        0.25  understates (0.25)
+E     City population (millions)            +3.000        +15.000        5.00  exaggerates 5.00x
+
+Q2. Exactly one graphic is honest: C (export earnings).
+    Its bars run from zero and ink length is proportional to value
+    (25 -> 30 is +20%; 5.0 -> 6.0 cm is +20%; LF = 1.00).
+    What the other four do wrong, in terms of the ink:
+    A (LF 75.00): bars drawn from a 29.6% baseline, so only the tips show.
+        The ink encodes value-minus-29.6, not value: a +6.7% rise in the
+        tax rate becomes a 6x taller tip (+500% ink effect).
+    B (LF 2.50): a coin icon scaled 1.5x in BOTH height and width.
+        The reader sees AREA, which grows 1.5^2 = 2.25x (+125%) for a
+        +50% budget rise. The ink encodes the square of the intended scale.
+    D (LF 0.25): bars of 8.0 -> 9.0 cm for a 100 -> 150 index.
+        The ink encodes a compressed scale: +50% in the data is drawn
+        as +12.5% of ink. The chart understates (see Q4).
+    E (LF 5.00): a bubble whose RADIUS was set proportional to value.
+        Area therefore grows with the square: population x4 (+300%) is
+        drawn as x16 the ink area (+1500%). Radius is not the channel
+        readers judge; area is.
+
+Q3. ink_dimension=2 is required for B and E - the two graphics where
+    quantity is encoded by AREA (scaled icon; bubble radius), not length.
+    If it is left at 1, the audit itself lies: B computes as LF = 1.00
+    and E as LF = 1.00, so the two area distortions pass as perfectly
+    honest. Forgetting the square is exactly how a 1.5x icon reads as
+    a 2.25x increase while the spreadsheet says 1.5x.
+
+Q4. D has Lie Factor 0.25 - below 1. An understated chart is still a
+    distortion because the reader's takeaway ('pollution crept up a
+    little') is false in the direction that matters for the decision:
+    the index rose 50%, not 12.5%. Exaggeration manufactures alarm;
+    understatement manufactures complacency. Who benefits is whoever
+    is responsible for the number - here, the polluter or the authority
+    reporting air quality - because a 50% rise demands action and a
+    12.5% creep does not. The Lie Factor is symmetric for a reason:
+    0.25 is as far from honest, multiplicatively, as 4.0.
+
+Q5. Chart F (the Part A case 7 dual-axis chart) has NO Lie Factor,
+    and that is the point. The formula assumes ONE encoding: a single
+    mapping from data value to ink, so that 'effect in the graphic' is
+    defined. A dual-axis chart has two independent mappings (revenue
+    onto 50-80, cost onto 40-56), each with a freely chosen range. The
+    vertical gap between the lines, and where they cross, can be placed
+    anywhere by re-choosing those ranges without touching a single data
+    point - so there is no ink effect to divide by the data effect.
+    A chart that cannot be audited cannot be trusted; that is why the
+    course rule is absolute: two measures, two panels (or one shared
+    axis when the unit is the same, as it is here).
+
+    What the data actually shows (both series in PKR millions, one unit):
+month  revenue_pkr_m  cost_pkr_m  profit
+  Jan             52          44       8
+  Feb             58          46      12
+  Mar             61          47      14
+  Apr             66          49      17
+  May             71          51      20
+  Jun             78          53      25
+    Revenue exceeds cost in every month. ShaheenGo never ran at a loss:
+    profit rises from PKR 8m (Jan) to PKR 25m (Jun),
+    margin 15% to 32%. The 'loss until May' was
+    manufactured entirely by the choice of axis ranges.
+
+Source: synthetic data generated for CDB601220 (data/case07_lie_factor.csv,
+data/case07_dual_axis_series.csv). Method: Tufte's Lie Factor via vizlib.

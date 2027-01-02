@@ -1,0 +1,18 @@
+/home/hatch/workspace/week-fixes/week4/submission/partD_figure.py:81: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  h["dow"] = getattr(h.index, "day_of_week", h.index.weekday)
+Sessions audit: {'rows_raw': 12670, 'rows_iso_format': 9019, 'rows_slash_format': 3651, 'device_values_after_normalising': ['Desktop', 'Mobile', 'Tablet'], 'duplicate_rows_removed': 286, 'sentinel_sessions_minus1': 287, 'span_start': '2024-04-01 00:00:00', 'span_end': '2025-09-11 23:00:00', 'expected_hours': 12696, 'valid_session_hours': 12097, 'missing_session_hours': 599, 'unrecorded_hours': 312, 'calendar_days': 529, 'wholly_missing_days': 13, 'missing_day_dates': ['2024-05-18', '2024-07-02', '2024-07-03', '2024-09-27', '2024-11-11', '2024-12-25', '2025-01-01', '2025-02-14', '2025-03-30', '2025-03-31', '2025-06-07', '2025-07-19', '2025-08-23'], 'days_with_fewer_than_24_valid_hours': 235, 'partial_final_month': '2025-09 (11 of 30 days, to 2025-09-11)'}
+Catalogue audit: {'rows_raw': 345, 'duplicated_skus': ['SKU-0127'], 'duplicate_sku_rows_removed': 1, 'negative_net_skus': 7, 'negative_net_total_pkr_m': -1.0693, 'negative_sku_list': ['SKU-0058 (Accessories, -0.0001)', 'SKU-0233 (Drones, -0.0617)', 'SKU-0242 (Drones, -0.0519)', 'SKU-0272 (Wearables, -0.0268)', 'SKU-0299 (Wearables, -0.3039)', 'SKU-0335 (Footwear, -0.1376)', 'SKU-0344 (Footwear, -0.4873)'], 'skus_after_dedupe': 344, 'total_net_pkr_m': 1711.38}
+Hourly index audit: {'dtype_ok': True, 'monotonic': True, 'n_rows': 12097, 'n_duplicated': 0, 'n_missing': 598, 'missing_dates': ['2024-04-03 16:00:00', '2024-04-03 17:00:00', '2024-04-07 08:00:00', '2024-04-07 13:00:00', '2024-04-07 19:00:00', '2024-04-10 00:00:00', '2024-04-11 08:00:00', '2024-04-12 07:00:00', '2024-04-12 22:00:00', '2024-04-15 02:00:00', '2024-04-16 07:00:00', '2024-04-17 12:00:00'], 'span': ('2024-04-01 01:00:00', '2025-09-11 23:00:00'), 'partial_tail': False, 'tail_period': '2025-09-11', 'tail_count': 23}
+                    category  net_revenue_pkr_m  share_pct  given_pct  diff_pp
+subcategory                                                                   
+Phones                Mobile             423.77      24.76       24.6     0.16
+Laptops            Computing             311.99      18.23       18.4    -0.17
+Audio        Audio & Imaging             256.54      14.99       15.0    -0.01
+Accessories           Mobile             228.24      13.34       13.1     0.24
+Footwear           Lifestyle             187.52      10.96       11.2    -0.24
+Wearables          Lifestyle             159.96       9.35        9.2     0.15
+Cameras      Audio & Imaging             102.16       5.97        6.1    -0.13
+Drones       Audio & Imaging              41.18       2.41        2.4     0.01
+Written: partD_figure.png (300 dpi)
+Written: partD_appendix_28day.png
+Banked size for panel-1 series at 6.5in wide: (6.5, 3.57)

@@ -1,0 +1,74 @@
+Task A -- design-matrix audit (clinic_costs.csv, n = 1400, SEED = 9)
+========================================================================
+
+Matrix 1: nine measured numeric columns + intercept + region (drop_first=True)
+  shape              1400 x 13
+  rank               13
+  cond(X)            2.5180e+06
+  cond(X'X)          6.3402e+12   (the square -- what inv() sees)
+  digits lost        6.4 of ~16
+  constant columns   ['intercept']
+  NaN columns        []
+  safe to invert     yes
+  columns            ['intercept', 'age_years', 'bmi', 'severity_index', 'chronic_conditions', 'visits_year', 'days_inpatient', 'distance_km', 'insured', 'income_household_pkr', 'region=North', 'region=South', 'region=West']
+
+Matrix 2: same, with ALL FOUR region dummies
+  shape              1400 x 14
+  rank               13   RANK DEFICIENT by 1
+  cond(X)            1.2421e+20
+  cond(X'X)          1.5429e+40   (the square -- what inv() sees)
+  digits lost        20.1 of ~16
+  constant columns   ['intercept']
+  NaN columns        []
+  safe to invert     NO
+  columns            ['intercept', 'age_years', 'bmi', 'severity_index', 'chronic_conditions', 'visits_year', 'days_inpatient', 'distance_km', 'insured', 'income_household_pkr', 'region=East', 'region=North', 'region=South', 'region=West']
+
+Matrix 3: intercept + three cost_*_pkr component columns
+  shape              1400 x 4
+  rank               4
+  cond(X)            7.6847e+04
+  cond(X'X)          5.9055e+09   (the square -- what inv() sees)
+  digits lost        4.9 of ~16
+  constant columns   ['intercept']
+  NaN columns        []
+  safe to invert     yes
+  columns            ['intercept', 'cost_outpatient_pkr', 'cost_inpatient_pkr', 'cost_pharmacy_pkr']
+  R^2 of annual_cost_pkr on the three components: 1.0000000000
+  max |sum(components) - annual_cost_pkr| over all rows: 0.0 PKR
+  fitted coefficients on Matrix 3: [-0.0, 1.0, 1.0, 1.0]
+
+Comparison with reglib.condition_report (Matrix 1):
+  reglib rank 13, cond(X) 2.5180e+06; mylib rank 13, cond(X) 2.5180e+06 -- agreement.
+
+A2 -- the dummy trap
+------------------------------------------------------------------------
+  dependent set: -1.000*intercept +1.000*region=East +1.000*region=North +1.000*region=South +1.000*region=West  =  0
+  In words: intercept - region=East - region=North - region=South - region=West = 0,
+  because every patient is in exactly one region, so the four dummies
+  sum to the intercept column on every row.
+  np.linalg.inv(X'X) on Matrix 2 did NOT raise. It returned a matrix
+  whose largest entry is 3.518e+13; the coefficients built from it
+  reach max|beta| = 8.017e+05 and fit with R^2 = -4570.565715,
+  worse than predicting the mean, on the training data itself.
+  Nothing stopped it because inv() has no rank check: a singular matrix
+  in floating point is merely a matrix with a tiny singular value, and
+  inverting it divides by that noise and returns it, scaled up, in silence.
+  edalib.twin_columns on the four dummies: 0 pairs above 0.95, 4 dependent columns found.
+  Pairwise dummy correlations run from -0.382 to -0.284 (about -0.33),
+  so no pairwise correlation check can see a four-way dependency;
+  edalib's regression-based dependent check does flag the four dummies,
+  and the SVD null space gives the exact combination above.
+  Fix chosen for the rest of the submission: drop_first=True (East is the
+  reference level), keeping the intercept. Matrix 1 is full rank.
+
+A3 -- scale spread (needed in Task B)
+------------------------------------------------------------------------
+  sd(income_household_pkr) = 248,695.00 PKR
+  sd(bmi)                  = 4.6900 kg/m^2
+  ratio sd(income)/sd(bmi) = 53,027x (the published 53,027x)
+
+Checkpoints (TASKS.md): Matrix 1 1400 x 13 rank 13, cond(X) 2.5180e6;
+Matrix 2 1400 x 14 rank 13, cond(X) of order 1e20-1e21 (the smallest
+singular value is floating-point noise, so its exact value is not
+reproducible digit for digit; the rank deficiency is the finding);
+Matrix 3 rank 4 of 4, R^2 = 1.0000000000; sd ratio 53,027x.

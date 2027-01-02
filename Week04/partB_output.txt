@@ -1,0 +1,83 @@
+/home/hatch/workspace/week-fixes/week4/submission/partB_windows.py:70: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  by_dow = seasonal.groupby(seasonal.index.dayofweek).first()
+Cleaned daily series: 2024-04-01 to 2025-08-31 (518 calendar days, 13 wholly missing, kept as NaN)
+Hourly audit before resampling: {'rows_raw': 12670, 'duplicate_rows_removed': 286, 'sentinel_sessions_minus1': 287, 'expected_hours': 12696, 'missing_session_hours': 599, 'wholly_missing_days': 13}
+
+B1. Window report (centred rolling mean)
+ window    raw_sd  smoothed_sd  variation_removed_pct  periods_lost_each_end
+      7 6794.1353    4593.4357                   32.4                      3
+     28 6794.1353    4367.1416                   35.7                     14
+     91 6794.1353    4091.3692                   39.8                     45
+  7 days removes the weekly (day-of-week) cycle: each window holds every
+  weekday exactly once. 28 days also cancels the weekly cycle (4 whole
+  weeks) and damps month-scale wobble, at 14 days lost at each end.
+  91 days (13 weeks) damps quarter-scale movement and loses 45 days at
+  each end, hiding the most recent quarter leadership is reviewing.
+  Choice for Part D: 7 days, because the cycle to cancel is weekly;
+  longer windows remove little extra variation (see table) while
+  discarding the ends. A 28-day appendix version is supplied.
+
+B2. Three smoothers at Black Friday, 2024-11-29
+  raw = 113,710; preceding-fortnight median = 24,464
+  14-day centred mean   = 32,871  (spike smeared over the window)
+  14-day centred median = 24,698  (spike rejected as an outlier)
+  EWMA span=14 trailing = 37,518  (spike partly absorbed, decays after)
+  Monitoring dashboard: trailing EWMA — it is available today (centred
+  windows need future data) and still reacts to a real level shift,
+  while one exceptional day cannot dominate it as it does a mean.
+  Quarterly report: centred median — the quarter is complete, so
+  centring costs nothing, and the median stops one promotional day
+  from being read as the quarter's level; the raw spike is annotated.
+
+B3. Additive decomposition, period=7
+  (13 missing days linearly interpolated for this calculation only; marked here, not plotted as data.)
+  Weekly seasonal peak-to-trough amplitude = 7,329 sessions/day
+  Seasonal component by weekday (Mon..Sun): ['-2,189', '-2,205', '-2,340', '-2,175', '-1,001', '+4,921', '+4,989']
+  Largest residual: 2024-11-29 at +75,057 sessions
+  That is Black Friday: after trend and weekly rhythm are removed,
+  the promotional spike is the event left to investigate.
+  period=365 cannot run honestly here: x must have 2 complete cycles requires 730 observations. x only has 518 observation(s)
+  The series has 518 days, under two annual cycles (730).
+  If it could run, annual seasonality (and recurring annual events
+  such as Black Friday) would move out of resid into seasonal,
+  shrinking the residual — but estimating 365 seasonal values from
+  1.4 cycles would fit noise, so the annual component is reported
+  as not estimable rather than fabricated.
+
+B4. Trailing vs centred, 31-day window (tslib.lag_at_turn)
+  min: trailing turn 2024-05-16, centred turn 2024-05-01, lag 15 days (half-window 15)
+  max: trailing turn 2024-12-23, centred turn 2024-12-08, lag 15 days (half-window 15)
+  A live dashboard refreshed each morning must show the trailing mean:
+  a centred mean needs 15 days of future data that do not exist yet.
+  Its caption must say so, e.g. '31-day trailing mean — turning points
+  appear about 15 days after they occur; the last point averages the
+  past month, not today.'
+
+B5. The window as a claim: 12 start months x 5 window lengths
+     start    7d  14d  28d  56d  91d
+2024-04-01   676  270   69    8   17
+2024-05-01   315   25   16   21   42
+2024-06-01 -1017 -194  -44   33   57
+2024-07-01   982  274  105   84   83
+2024-08-01  -212   84   40   74   74
+2024-09-01   -60   64   89   68  124
+2024-10-01   683  233  114   67   74
+2024-11-01  -722  -76  -18   30  -19
+2024-12-01  -118    0   23  -11  -34
+2025-01-01  -230  -37  -23  -47  -52
+2025-02-01 -1571 -506 -146  -71  -53
+2025-03-01 -1207 -300 -141  -73  -31
+  Rising trends: 32 of 60; falling trends: 28 of 60 (slopes in sessions/day per day).
+  Tufte's Lie Factor needs an 'effect in the data' — one true change
+  that the graphic exaggerates or understates. A cherry-picked window
+  has no such denominator: the same unchanged series genuinely rises
+  over some windows and falls over others, so the 'effect' is created
+  by the choice of frame, not distorted by the drawing. The honest
+  substitute is disclosure plus sensitivity: fix the window before
+  looking, state it on the chart, show the full series, and report
+  how many alternative windows reverse the sign (here, the counts
+  above) — a sign-flip audit instead of a ratio.
+
+Panel shape: banked-to-45deg size for the 7-day series at 6.5in wide is 6.50 x 3.69 in (aspect ratio 1.76:1); stated in Part E.
+
+Figure written: partB_windows.png

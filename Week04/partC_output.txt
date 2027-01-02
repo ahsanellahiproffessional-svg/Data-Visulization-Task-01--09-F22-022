@@ -1,0 +1,45 @@
+C1. The three slide-32 conditions, tested
+
+(a) case08 touch_* flags: {'n': 4000, 'shares_pct': {'touch_search': 42.62, 'touch_social': 32.3, 'touch_email': 27.48, 'touch_direct': 28.58}, 'sum_pct': 130.98, 'exclusive': False, 'n_multi': 1105, 'pct_multi': 27.62, 'n_zero': 0}
+    Exclusive? No — shares sum to 131.0%, 1,105 customers (27.6%)
+    were touched by 2+ channels. Meaningful whole? 'Customers' is
+    meaningful but the parts overlap, so there is no partition of it.
+    Share the question? Reach per channel is the question, and that
+    is a set of separate rates, not shares of a whole.
+    Verdict: NO pie / stacked bar / treemap. Sorted bars of
+    '% of customers touched' (Part A case 8 redesign) are legal.
+
+(b) shares_eight: 8 subcategories, shares sum to 100.0%
+    Exclusive? Yes — each rupee of net revenue sits in exactly one
+    subcategory (after the duplicate SKU is removed, Part D).
+    Meaningful whole? Yes — total net revenue of the eight.
+    Share the question? Only if the question is 'where is the mass?'
+    For ranking/comparing subcategories it is not: angle (pie) and
+    area (treemap) rank below length/position (bars), Week 2.
+    Verdict: pie is legal but weak; bars are the right default,
+    treemap only beside bars with values printed (Part D).
+
+(c) case09 premium vs other, 2025Q4: premium 38.0%, other 62.0% of PKR 600m
+    Exclusive? Yes. Meaningful whole? Yes, that quarter's revenue.
+    Share the question? Not on its own: the share rose because the
+    denominator collapsed, so a lone pie/share chart is incomplete
+    to the point of misleading (Part A case 9).
+    Verdict: a two-slice pie is legal arithmetic but the wrong
+    chart; show share beside absolute premium/other revenue.
+
+Stimuli written: partC_stimulus_pie.png, partC_stimulus_bars.png
+True order (for scoring only, do not show the reader): ABCHGDEF
+
+C4. My rule: I will draw a pie only when the parts are exclusive,
+the whole is meaningful, there are at most four slices, and the
+question is share-of-whole rather than ranking — otherwise bars.
+
+Reader experiment not re-run in this invocation.
+Recorded session (2026-12-31, in-chat widget, reader 1):
+  reader 1,pie,ABCDEFGH,30.9,5,ABCHGDEF
+  reader 1,sorted_bars,ABCDEFGH,37.8,5,ABCHGDEF
+The reader gave the alphabetical order ABCDEFGH on both
+stimuli: the top three (A, B, C) are correct only because
+the file order happens to start with the three largest
+shares; positions 4-8 are all wrong. This is evidence
+about this reader's strategy, not a pie-vs-bars verdict.
